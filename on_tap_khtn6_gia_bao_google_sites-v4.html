@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập KHTN 6 – Học Kì I | Dành Cho Gia Bảo (Google Sites)</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Thiết kế tối ưu khi nhúng vào Google Sites (iframe hoặc toàn trang) */
+    .gsite-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+
+    .gsite-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #fff;
+      padding: 22px 22px 26px;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(2, 132, 199, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .gsite-hero h1 {
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .gsite-hero p {
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 14.5px;
+      max-width: 780px;
+    }
+
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .progress-info {
+      flex: 1 1 280px;
+    }
+
+    .progress-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .search-box:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chapter-header {
+      margin: 20px 0 10px;
+      padding: 9px 14px;
+      background: linear-gradient(90deg, var(--primary-light), transparent);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .lesson-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .lesson-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .lesson-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .check-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .check-btn.done {
+      background: var(--success-light);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .topic-block {
+      margin-top: 10px;
+    }
+
+    .topic-block:first-of-type {
+      margin-top: 0;
+    }
+
+    .topic-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .lesson-list {
+      padding-left: 20px;
+      margin-bottom: 4px;
+    }
+
+    .lesson-list li {
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      max-width: 680px;
+      margin: 8px auto 16px;
+    }
+
+    .flashcard {
+      min-height: 250px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .flashcard:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .fc-side-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .fc-content {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin: auto 0;
+    }
+
+    .fc-content.back-mode {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .fc-content ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .fc-content li {
+      margin-bottom: 5px;
+    }
+
+    .fc-hint {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    .btn-success {
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .btn-amber {
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid #fcd34d;
+    }
+
+    /* Essay */
+    .essay-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .essay-q {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 86px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .essay-answer {
+      display: none;
+      background: #f0fdfa;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .essay-answer.show {
+      display: block;
+    }
+
+    .essay-answer ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .essay-answer li {
+      margin-bottom: 4px;
+    }
+
+    /* Quiz */
+    .quiz-top-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .q-level {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .lvl-basic {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .lvl-hard {
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+
+    .opt-label:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .opt-label.correct {
+      background: var(--success-light);
+      border-color: #22c55e;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .opt-label.wrong {
+      background: var(--danger-light);
+      border-color: #ef4444;
+      color: var(--danger);
+    }
+
+    .q-explain {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .q-explain.show {
+      display: block;
+    }
+
+    .result-banner {
+      display: none;
+      background: linear-gradient(135deg, #ecfdf5, #f0f9ff);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-banner.show {
+      display: block;
+    }
+
+    .result-score {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    /* Exam Tips */
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .tip-card h3 {
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .tip-card ul {
+      padding-left: 18px;
+    }
+
+    .tip-card li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="gsite-wrapper" id="gsiteRoot">
+    <header class="gsite-hero">
+      <div class="badge-top">GOOGLE SITES EMBED • KHTN 6 – KẾT NỐI TRI THỨC</div>
+      <h1>Góc Ôn Tập KHTN 6 – Học Kì I Cho Gia Bảo</h1>
+      <p>Hệ thống kiến thức Chương I – Chương VI chia ý ngắn gọn, 24 thẻ ghi nhớ, 11 câu tự luận có gợi ý và 50 câu trắc nghiệm luyện thi.</p>
+    </header>
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <div class="progress-title">
+          <span>Tiến độ ôn tập của Gia Bảo</span>
+          <span id="progressText">0 / 16 chuyên đề đã thuộc (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+      <div class="stat-pills">
+        <div class="pill" id="masteredFcPill">Thẻ đã nhớ: 0 / 24</div>
+        <div class="pill" id="bestScorePill">Điểm thi cao nhất: Chưa có</div>
+        <div class="pill" id="timerPill">Đồng hồ: Tắt</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="theory">1. Lý thuyết trọng tâm</button>
+      <button class="tab-btn" data-tab="flashcards">2. Thẻ ghi nhớ (24 thẻ)</button>
+      <button class="tab-btn" data-tab="essay">3. Tự luận (11 câu)</button>
+      <button class="tab-btn" data-tab="quiz">4. Trắc nghiệm (50 câu)</button>
+      <button class="tab-btn" data-tab="tips">5. Mẹo đi thi & Giải thích</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: THEORY -->
+      <section id="tab-theory" class="tab-panel active">
+        <div class="toolbar">
+          <input type="text" id="theorySearch" class="search-box" placeholder="Tìm nhanh kiến thức cho Gia Bảo (ví dụ: tế bào, hỗn hợp, nhiệt kế, 3R, oxygen...)" />
+          <div class="filter-group">
+            <button class="filter-btn active" data-chapter="all">Tất cả chương</button>
+            <button class="filter-btn" data-chapter="C1">Chương I</button>
+            <button class="filter-btn" data-chapter="C2">Chương II</button>
+            <button class="filter-btn" data-chapter="C3">Chương III</button>
+            <button class="filter-btn" data-chapter="C4">Chương IV</button>
+            <button class="filter-btn" data-chapter="C5">Chương V</button>
+            <button class="filter-btn" data-chapter="C6">Chương VI</button>
+          </div>
+        </div>
+        <div id="theoryContainer"></div>
+      </section>
+
+      <!-- TAB 2: FLASHCARDS -->
+      <section id="tab-flashcards" class="tab-panel">
+        <div class="toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" id="fcFilterAll">Tất cả thẻ (24)</button>
+            <button class="filter-btn" id="fcFilterReview">Cần ôn lại</button>
+          </div>
+          <div class="filter-group">
+            <button class="btn btn-secondary" id="fcShuffleBtn">Xáo trộn thẻ</button>
+            <button class="btn btn-amber" id="fcResetBtn">Đặt lại thẻ</button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardBox" title="Nhấp để lật thẻ">
+            <div class="fc-meta">
+              <span class="fc-side-tag" id="fcSideTag">MẶT TRƯỚC • CÂU HỎI</span>
+              <span id="fcCounter">Thẻ 1 / 24</span>
+            </div>
+            <div class="fc-content" id="fcContent"></div>
+            <div class="fc-hint">Nhấp vào thẻ để lật xem đáp án</div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn btn-secondary" id="fcPrevBtn">← Thẻ trước</button>
+          <button class="btn btn-primary" id="fcFlipBtn">Lật thẻ</button>
+          <button class="btn btn-success" id="fcMarkKnownBtn">Gia Bảo đã nhớ ✓</button>
+          <button class="btn btn-secondary" id="fcNextBtn">Thẻ tiếp →</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: ESSAY -->
+      <section id="tab-essay" class="tab-panel">
+        <div id="essayContainer"></div>
+      </section>
+
+      <!-- TAB 4: QUIZ -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="quiz-top-bar">
+          <div class="filter-group">
+            <button class="filter-btn active" data-qmode="all">Đủ 50 câu</button>
+            <button class="filter-btn" data-qmode="basic">30 câu Dễ & Vừa</button>
+            <button class="filter-btn" data-qmode="hard">20 câu Khó & Mở rộng</button>
+          </div>
+          <div class="filter-group">
+            <button class="btn btn-secondary" id="toggleTimerBtn">Bật đồng hồ 25 phút</button>
+            <button class="btn btn-secondary" id="shuffleQuizBtn">Đảo câu hỏi</button>
+            <button class="btn btn-primary" id="submitQuizBtn">Nộp bài & Chấm điểm</button>
+            <button class="btn btn-secondary" id="resetQuizBtn">Làm lại</button>
+          </div>
+        </div>
+
+        <div class="result-banner" id="quizResultBanner">
+          <div class="result-score" id="quizScoreText"></div>
+          <p id="quizFeedbackText"></p>
+        </div>
+
+        <div id="quizContainer"></div>
+      </section>
+
+      <!-- TAB 5: EXAM TIPS -->
+      <section id="tab-tips" class="tab-panel">
+        <div class="tip-grid" id="tipsContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const THEORY_DATA = [
+      {
+        id: "b1", chapter: "C1", chapterName: "CHƯƠNG I. MỞ ĐẦU VỀ KHOA HỌC TỰ NHIÊN",
+        title: "Bài 1. Giới thiệu về Khoa học tự nhiên", tag: "Khái niệm & Lĩnh vực",
+        blocks: [
+          {
+            label: "Khái niệm",
+            items: [
+              "Hiện tượng tự nhiên là các chuyển động và biến đổi trong tự nhiên, xảy ra theo các quy luật xác định.",
+              "Khoa học tự nhiên (KHTN) nghiên cứu các hiện tượng tự nhiên, tìm ra tính chất và quy luật của chúng."
+            ]
+          },
+          {
+            label: "Phân biệt vật sống và vật không sống",
+            items: [
+              "Vật sống: có trao đổi chất với môi trường, lớn lên, sinh sản, cảm ứng, vận động, bài tiết (ví dụ: con người, cây lúa, con voi).",
+              "Vật không sống: không có các khả năng trên (ví dụ: cái bàn, cây cầu, Trái Đất)."
+            ]
+          },
+          {
+            label: "Các lĩnh vực chính",
+            items: [
+              "Sinh học: nghiên cứu vật sống.",
+              "Hoá học: nghiên cứu chất và sự biến đổi của chất.",
+              "Vật lí học: nghiên cứu chuyển động, lực, năng lượng.",
+              "Khoa học Trái Đất: nghiên cứu cấu tạo Trái Đất và bầu khí quyển.",
+              "Thiên văn học: nghiên cứu các thiên thể."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b2", chapter: "C1", chapterName: "CHƯƠNG I. MỞ ĐẦU VỀ KHOA HỌC TỰ NHIÊN",
+        title: "Bài 2. An toàn trong phòng thực hành", tag: "Nội quy & Biển báo",
+        blocks: [
+          {
+            label: "Trước và trong khi thực hành",
+            items: [
+              "Mặc gọn gàng, nữ buộc tóc cao; đeo găng tay, kính bảo vệ mắt, khẩu trang khi cần thiết.",
+              "Chỉ tiến hành thí nghiệm khi có người hướng dẫn.",
+              "Không ăn uống, đùa nghịch; không tự ý nếm hoặc ngửi hoá chất.",
+              "Nhận biết các vật liệu nguy hiểm trước khi làm (chất dễ cháy, chất độc, nguồn điện, dụng cụ sắc nhọn, thuỷ tinh dễ vỡ...)."
+            ]
+          },
+          {
+            label: "Sau khi thực hành",
+            items: [
+              "Thu gom chất thải để đúng nơi quy định.",
+              "Lau dọn sạch sẽ chỗ làm việc, cất dụng cụ đúng chỗ.",
+              "Rửa sạch tay bằng xà phòng."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b3_4", chapter: "C1", chapterName: "CHƯƠNG I. MỞ ĐẦU VỀ KHOA HỌC TỰ NHIÊN",
+        title: "Bài 3 & 4. Kính lúp và kính hiển vi quang học", tag: "Dụng cụ quan sát",
+        blocks: [
+          {
+            label: "Kính lúp",
+            items: [
+              "Độ phóng đại: khoảng 3 đến 20 lần; dùng cho vật nhỏ (gân lá, côn trùng nhỏ, chữ nhỏ...).",
+              "Cách dùng: đặt gần sát vật mẫu, mắt nhìn vào mặt kính, dịch kính ra xa dần tới khi thấy rõ nét.",
+              "Bảo quản: lau bằng khăn mềm, nước sạch hoặc nước rửa kính chuyên dụng; tránh vật nhám, bẩn."
+            ]
+          },
+          {
+            label: "Kính hiển vi quang học",
+            items: [
+              "Độ phóng đại: khoảng 40 đến 3 000 lần; dùng cho vật rất nhỏ mắt thường không thấy (tế bào, vi khuẩn...).",
+              "Cấu tạo chính: thị kính, vật kính, ốc to, ốc nhỏ, bàn kính có kẹp, đèn chiếu sáng, thân kính, chân kính.",
+              "5 bước dùng: (1) Chọn vật kính phù hợp → (2) Chỉnh ánh sáng → (3) Đặt tiêu bản, kẹp giữ, vặn ốc to hạ vật kính gần sát tiêu bản (không chạm) → (4) Nhìn thị kính, vặn ốc to nâng vật kính lên từ từ đến khi thấy mẫu → (5) Vặn ốc nhỏ thật chậm đến khi thật rõ nét.",
+              "Bảo quản: di chuyển một tay cầm thân kính, một tay đỡ chân đế; đặt trên mặt phẳng; lau kính bằng giấy chuyên dụng."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b5_8", chapter: "C1", chapterName: "CHƯƠNG I. MỞ ĐẦU VỀ KHOA HỌC TỰ NHIÊN",
+        title: "Bài 5 – 8. Đo chiều dài, khối lượng, thời gian, nhiệt độ", tag: "Các phép đo",
+        blocks: [
+          {
+            label: "Đo chiều dài & thể tích",
+            items: [
+              "Đơn vị cơ bản chiều dài: mét (m); 1 m = 1 000 mm = 100 cm = 10 dm; 1 km = 1 000 m.",
+              "Dụng cụ: thước thẳng, thước dây, thước cuộn, thước kẹp; chú ý GHĐ và ĐCNN.",
+              "5 bước đo chiều dài: Ước lượng chọn thước → Đặt thước dọc theo vật, vạch 0 ngang một đầu → Mắt nhìn vuông góc → Đọc theo vạch gần nhất → Ghi kết quả theo ĐCNN.",
+              "Thể tích: đơn vị mét khối (m³) và lít (L); 1 m³ = 1 000 L, 1 mL = 1 cm³."
+            ]
+          },
+          {
+            label: "Đo khối lượng",
+            items: [
+              "Khối lượng là số đo lượng chất của vật; đơn vị cơ bản là kilôgam (kg).",
+              "Đổi đơn vị: 1 g = 0,001 kg; 1 mg = 0,001 g; 1 lạng (hg) = 100 g; 1 tạ = 100 kg; 1 tấn = 1 000 kg.",
+              "Dụng cụ: cân Rô-béc-van, cân đồng hồ, cân đòn, cân y tế, cân điện tử.",
+              "Thao tác đúng: chỉnh kim về vạch 0 (cân đồng hồ), nhìn vuông góc đầu kim; với cân điện tử chọn đơn vị (UNITS), dùng TARE trừ vật chứa, đọc khi ổn định."
+            ]
+          },
+          {
+            label: "Đo thời gian & nhiệt độ",
+            items: [
+              "Thời gian: đơn vị cơ bản giây (s); còn có phút (min), giờ (h), ngày, tháng, năm, thế kỉ. Dùng đồng hồ bấm giây: Reset → Start → Stop.",
+              "Nhiệt độ: số đo độ nóng, lạnh của vật; đơn vị độ C (°C) trong thang Xen-xi-út (nước đá tan 0 °C, nước sôi 100 °C; dưới 0 °C là nhiệt độ âm).",
+              "Thang Fa-ren-hai (°F): 32 °F đến 212 °F; công thức đổi: t(°F) = t(°C) × 1,8 + 32.",
+              "Cơ sở đo nhiệt độ: sự nở vì nhiệt của chất lỏng. Lưu ý nhiệt kế thuỷ ngân: độc và dễ bay hơi, không cầm bầu khi đọc, vỡ báo ngay giáo viên."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b9", chapter: "C2", chapterName: "CHƯƠNG II. CHẤT QUANH TA",
+        title: "Bài 9. Sự đa dạng của chất", tag: "Vật thể & Tính chất",
+        blocks: [
+          {
+            label: "Vật thể và chất",
+            items: [
+              "Ở đâu có vật thể là ở đó có chất; vật thể có thể gồm một chất (giọt nước, thìa bạc) hoặc nhiều chất (cây kem, nước cam).",
+              "Vật thể tự nhiên: núi đá vôi, con sư tử...; Vật thể nhân tạo: bánh mì, cầu Long Biên..."
+            ]
+          },
+          {
+            label: "Tính chất vật lí và tính chất hoá học",
+            items: [
+              "Tính chất vật lí: thể (rắn, lỏng, khí), màu sắc, mùi, vị, tính tan, nhiệt độ nóng chảy/sôi, dẫn điện, dẫn nhiệt (không tạo chất mới).",
+              "Tính chất hoá học: sự biến đổi của chất tạo ra chất mới (ví dụ: đường đun nóng cháy thành chất khác, đinh sắt bị gỉ, nung đá vôi tạo vôi sống)."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b10", chapter: "C2", chapterName: "CHƯƠNG II. CHẤT QUANH TA",
+        title: "Bài 10. Các thể của chất và sự chuyển thể", tag: "Rắn – Lỏng – Khí",
+        blocks: [
+          {
+            label: "Đặc điểm 3 thể",
+            items: [
+              "Thể rắn: hình dạng cố định, không tự chảy, rất khó nén.",
+              "Thể lỏng: có hình dạng của phần vật chứa, rót và chảy tràn được, khó nén.",
+              "Thể khí: có hình dạng của vật chứa, dễ lan toả theo mọi hướng, dễ bị nén."
+            ]
+          },
+          {
+            label: "Sự chuyển thể",
+            items: [
+              "Nóng chảy (rắn → lỏng) và đông đặc (lỏng → rắn): xảy ra ở nhiệt độ xác định (nước ở 0 °C).",
+              "Bay hơi (lỏng → hơi trên bề mặt) và ngưng tụ (hơi → lỏng): xảy ra ở mọi nhiệt độ.",
+              "Sôi (hoá hơi cả trên bề mặt và trong lòng chất lỏng): chỉ xảy ra ở nhiệt độ sôi xác định (nước ở 100 °C ở áp suất chuẩn; trên núi cao áp suất thấp nên nước sôi thấp hơn 100 °C)."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b11", chapter: "C2", chapterName: "CHƯƠNG II. CHẤT QUANH TA",
+        title: "Bài 11. Oxygen. Không khí", tag: "Khí quyển & Ô nhiễm",
+        blocks: [
+          {
+            label: "Tính chất và vai trò của oxygen",
+            items: [
+              "Điều kiện thường: chất khí, không màu, không mùi, không vị, ít tan trong nước, nặng hơn không khí; hoá lỏng ở -183 °C, hoá rắn ở -218 °C.",
+              "Vai trò: cần cho hô hấp của sinh vật (kể cả cá nhờ oxygen hoà tan trong nước) và cần cho sự cháy, đốt nhiên liệu."
+            ]
+          },
+          {
+            label: "Thành phần, vai trò và bảo vệ không khí",
+            items: [
+              "Thành phần theo thể tích: 78% nitrogen, 21% oxygen, 1% carbon dioxide, hơi nước và các khí khác.",
+              "Vai trò: điều hoà khí hậu, bảo vệ Trái Đất khỏi thiên thạch, cung cấp O₂ cho hô hấp/cháy, CO₂ cho quang hợp, tạo hợp chất nitrogen khi có sấm sét.",
+              "Ô nhiễm không khí: do núi lửa, cháy rừng, rác thải, khí thải nhà máy/xe cộ... gây bệnh hô hấp, mưa acid, Trái Đất ấm lên.",
+              "Bảo vệ không khí: trồng cây xanh, đi phương tiện công cộng, không xả rác bừa bãi, dùng năng lượng sạch, xử lí khí thải."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b12", chapter: "C3", chapterName: "CHƯƠNG III. VẬT LIỆU – NGUYÊN LIỆU – NHIÊN LIỆU – LƯƠNG THỰC, THỰC PHẨM",
+        title: "Bài 12. Một số vật liệu", tag: "Tính chất & 3R",
+        blocks: [
+          {
+            label: "Tính chất đặc trưng của vật liệu",
+            items: [
+              "Kim loại: ánh kim, dẫn điện/nhiệt tốt, kéo sợi/dát mỏng được, cứng bền, dễ bị gỉ.",
+              "Thuỷ tinh: trong suốt, cho ánh sáng qua, dẫn nhiệt kém, không dẫn điện, cứng nhưng giòn dễ vỡ.",
+              "Nhựa: dẻo, nhẹ, không dẫn điện, dẫn nhiệt kém, không bị ăn mòn, dễ biến dạng nhiệt.",
+              "Gốm, sứ: không bị ăn mòn, dẫn nhiệt kém, hầu như không dẫn điện, giòn dễ vỡ.",
+              "Cao su: đàn hồi, bền, không dẫn điện/nhiệt, không thấm nước, dễ cháy.",
+              "Gỗ: bền, chịu lực tốt, dễ tạo hình, dễ cháy, dễ mối mọt."
+            ]
+          },
+          {
+            label: "Sử dụng an toàn và bền vững",
+            items: [
+              "Dây điện bọc nhựa/cao su cách điện; quai nồi làm bằng nhựa/gỗ cách nhiệt.",
+              "Chu trình 3R: Reduce (giảm thiểu) – Reuse (tái sử dụng) – Recycle (tái chế).",
+              "Không tái sử dụng chai nhựa dùng một lần (kí hiệu PETE – số 1) để đựng đồ ăn, thức uống."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b13", chapter: "C3", chapterName: "CHƯƠNG III. VẬT LIỆU – NGUYÊN LIỆU – NHIÊN LIỆU – LƯƠNG THỰC, THỰC PHẨM",
+        title: "Bài 13. Một số nguyên liệu", tag: "Đá vôi & Quặng",
+        blocks: [
+          {
+            label: "Khái niệm và đá vôi",
+            items: [
+              "Nguyên liệu là vật liệu tự nhiên cần được chế biến để tạo sản phẩm mới (ngoài ra có nguyên liệu nhân tạo như từ dầu mỏ).",
+              "Đá vôi: thành phần chủ yếu là calcium carbonate; tác dụng với acid sủi bọt khí.",
+              "Công dụng đá vôi: sản xuất vôi sống, xi măng (cùng đất sét, cát), làm đường, bê tông, chất độn."
+            ]
+          },
+          {
+            label: "Quặng và khai thác hợp lí",
+            items: [
+              "Quặng sắt dùng luyện gang, thép; quặng bauxite dùng sản xuất nhôm; quặng chứa phosphorus dùng sản xuất phân lân.",
+              "Tài nguyên khoáng sản có hạn, không tái tạo được nên cần khai thác hợp lí, tiết kiệm và bảo vệ môi trường."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b14", chapter: "C3", chapterName: "CHƯƠNG III. VẬT LIỆU – NGUYÊN LIỆU – NHIÊN LIỆU – LƯƠNG THỰC, THỰC PHẨM",
+        title: "Bài 14. Một số nhiên liệu", tag: "Nhiên liệu & Năng lượng",
+        blocks: [
+          {
+            label: "Khái niệm và các thể của nhiên liệu",
+            items: [
+              "Nhiên liệu là chất cháy được và khi cháy toả nhiều nhiệt (dùng nấu ăn, sưởi ấm, chạy động cơ, phát điện).",
+              "Thể rắn: than đá, gỗ; Thể lỏng: xăng, dầu hoả; Thể khí: gas, khí thiên nhiên."
+            ]
+          },
+          {
+            label: "An ninh năng lượng",
+            items: [
+              "Nhiên liệu hoá thạch (than đá, dầu mỏ, khí thiên nhiên) mất hàng triệu năm hình thành, không tái tạo được, dễ cạn kiệt và gây ô nhiễm (than đá gây ô nhiễm lớn nhất).",
+              "Cần tiết kiệm nhiên liệu và phát triển năng lượng tái tạo (mặt trời, gió, thuỷ điện, địa nhiệt, năng lượng sinh học)."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b15", chapter: "C3", chapterName: "CHƯƠNG III. VẬT LIỆU – NGUYÊN LIỆU – NHIÊN LIỆU – LƯƠNG THỰC, THỰC PHẨM",
+        title: "Bài 15. Một số lương thực, thực phẩm", tag: "Dinh dưỡng",
+        blocks: [
+          {
+            label: "Vai trò và bảo quản",
+            items: [
+              "Lương thực (ngũ cốc, khoai, sắn...) và thực phẩm (thịt, cá, trứng, sữa, rau, quả...) cung cấp năng lượng và chất dinh dưỡng.",
+              "Dễ hư hỏng trong môi trường nóng ẩm, sinh độc tố gây ngộ độc/mốc độc nên cần bảo quản đúng cách."
+            ]
+          },
+          {
+            label: "Các nhóm chất dinh dưỡng chính",
+            items: [
+              "Carbohydrate (tinh bột, đường, chất xơ): cung cấp năng lượng chủ yếu; chất xơ hỗ trợ tiêu hoá.",
+              "Protein (chất đạm): cấu tạo, duy trì và phát triển cơ thể.",
+              "Lipid (chất béo): dự trữ năng lượng, chống lạnh, giúp hấp thu vitamin tan trong dầu (A, D, E, K).",
+              "Vitamin và chất khoáng: vitamin A sáng mắt/chống quáng gà (nên nấu cùng dầu/mỡ để hấp thu tốt); vitamin D và calcium giúp xương, răng chắc khoẻ; iodine phòng bướu cổ; sắt tạo hồng cầu."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b16", chapter: "C4", chapterName: "CHƯƠNG IV. HỖN HỢP. TÁCH CHẤT RA KHỎI HỖN HỢP",
+        title: "Bài 16. Hỗn hợp các chất", tag: "Dung dịch – Huyền phù – Nhũ tương",
+        blocks: [
+          {
+            label: "Chất tinh khiết và hỗn hợp",
+            items: [
+              "Chất tinh khiết: chỉ có một chất duy nhất, tính chất xác định (nước cất, bạc, oxygen).",
+              "Hỗn hợp: gồm hai hay nhiều chất trộn lẫn, tính chất phụ thuộc thành phần."
+            ]
+          },
+          {
+            label: "Phân loại hỗn hợp và sự hoà tan",
+            items: [
+              "Dung dịch (đồng nhất): dung môi và chất tan phân bố đều, trong suốt (nước đường, nước muối).",
+              "Huyền phù (không đồng nhất): hạt chất rắn lơ lửng trong chất lỏng (nước phù sa, nước bột sắn dây).",
+              "Nhũ tương (không đồng nhất): giọt chất lỏng lơ lửng trong chất lỏng khác (sữa, dầu ăn khuấy với nước).",
+              "Sự hoà tan: chất rắn tan nhanh và nhiều hơn khi tăng nhiệt độ, khuấy trộn hoặc nghiền nhỏ; chất khí tan ít hơn khi nhiệt độ tăng."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b17", chapter: "C4", chapterName: "CHƯƠNG IV. HỖN HỢP. TÁCH CHẤT RA KHỎI HỖN HỢP",
+        title: "Bài 17. Tách chất khỏi hỗn hợp", tag: "Lắng – Lọc – Cô cạn – Chiết",
+        blocks: [
+          {
+            label: "Nguyên tắc và các phương pháp tách chất",
+            items: [
+              "Nguyên tắc: dựa vào sự khác nhau về tính chất của các chất trong hỗn hợp.",
+              "Lắng, gạn: chất rắn nặng hơn lắng xuống đáy, gạn lớp chất lỏng phía trên.",
+              "Lọc: dùng phễu lót giấy lọc giữ hạt rắn không tan lớn hơn lỗ giấy lọc, cho chất lỏng đi qua.",
+              "Cô cạn: làm dung môi bay hơi để thu lại chất rắn tan khó bay hơi (làm muối từ nước biển).",
+              "Chiết: tách hai chất lỏng không tan vào nhau và tách lớp bằng phễu chiết (mở khoá từ từ cho lớp nặng chảy xuống trước, khoá lại khi lớp trên chạm khoá)."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b18", chapter: "C5", chapterName: "CHƯƠNG V. TẾ BÀO",
+        title: "Bài 18. Tế bào – Đơn vị cơ bản của sự sống", tag: "Đơn vị sự sống",
+        blocks: [
+          {
+            label: "Vai trò của tế bào",
+            items: [
+              "Mọi cơ thể sống đều được cấu tạo từ tế bào.",
+              "Tế bào thực hiện đầy đủ các quá trình sống cơ bản (sinh trưởng, hấp thụ dinh dưỡng, hô hấp, cảm ứng, bài tiết, sinh sản) nên là đơn vị cơ bản của sự sống."
+            ]
+          },
+          {
+            label: "Hình dạng và kích thước",
+            items: [
+              "Hình dạng tế bào đa dạng, phản ánh chức năng của tế bào.",
+              "Hầu hết tế bào rất nhỏ, chỉ thấy bằng kính hiển vi; một số ít thấy bằng mắt thường (như tế bào trứng cá)."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b19", chapter: "C5", chapterName: "CHƯƠNG V. TẾ BÀO",
+        title: "Bài 19. Cấu tạo và chức năng các thành phần của tế bào", tag: "Nhân sơ – Nhân thực – Thực vật",
+        blocks: [
+          {
+            label: "3 thành phần chính của tế bào",
+            items: [
+              "Màng tế bào: bao bọc tế bào chất, trao đổi chất giữa tế bào với môi trường.",
+              "Tế bào chất: nơi diễn ra phần lớn các hoạt động trao đổi chất.",
+              "Nhân hoặc vùng nhân: chứa vật chất di truyền, điều khiển mọi hoạt động sống."
+            ]
+          },
+          {
+            label: "Phân biệt các loại tế bào",
+            items: [
+              "Tế bào nhân sơ (vi khuẩn): chưa có màng nhân (chỉ có vùng nhân), không có các bào quan có màng bao bọc.",
+              "Tế bào nhân thực: đã có màng nhân, hệ thống nội màng và các bào quan có màng bao bọc.",
+              "Tế bào thực vật khác tế bào động vật ở 3 điểm: có thành tế bào (định hình, bảo vệ, giúp cây cứng cáp), lục lạp (chứa diệp lục quang hợp) và không bào lớn."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b20_21", chapter: "C5", chapterName: "CHƯƠNG V. TẾ BÀO",
+        title: "Bài 20 & 21. Sự lớn lên và sinh sản của tế bào", tag: "Phân chia & Thực hành",
+        blocks: [
+          {
+            label: "Lớn lên và sinh sản của tế bào",
+            items: [
+              "Sự lớn lên: tế bào con nhờ trao đổi chất mà tăng kích thước và khối lượng thành tế bào trưởng thành.",
+              "Sự sinh sản: tế bào lớn đến kích thước nhất định thì phân chia từ 1 tế bào mẹ thành 2 tế bào con.",
+              "Ý nghĩa: giúp cơ thể lớn lên (sinh vật đa bào tăng kích thước và số lượng tế bào; sinh vật đơn bào tăng kích thước tế bào) và thay thế tế bào già, chết, tổn thương."
+            ]
+          },
+          {
+            label: "Thực hành quan sát tế bào (Bài 21)",
+            items: [
+              "Tế bào biểu bì vảy hành tây: nhỏ, quan sát bằng kính hiển vi, nhận thấy thành tế bào, tế bào chất, nhân.",
+              "Tế bào trứng cá: kích thước lớn, quan sát được bằng mắt thường hoặc kính lúp."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b22", chapter: "C6", chapterName: "CHƯƠNG VI. TỪ TẾ BÀO ĐẾN CƠ THỂ",
+        title: "Bài 22. Cơ thể sinh vật", tag: "Đơn bào & Đa bào",
+        blocks: [
+          {
+            label: "Cơ thể và các quá trình sống",
+            items: [
+              "Cơ thể là cá thể sinh vật thực hiện đầy đủ các quá trình sống cơ bản: cảm ứng và vận động, sinh trưởng, dinh dưỡng, hô hấp, sinh sản, bài tiết."
+            ]
+          },
+          {
+            label: "Cơ thể đơn bào và cơ thể đa bào",
+            items: [
+              "Cơ thể đơn bào: chỉ gồm một tế bào, tự thực hiện mọi chức năng sống (vi khuẩn, nấm men, trùng biến hình, trùng roi xanh, trùng giày).",
+              "Cơ thể đa bào: gồm nhiều tế bào chuyên hoá và phối hợp chức năng (thực vật, động vật, con người, nấm đa bào)."
+            ]
+          }
+        ]
+      },
+      {
+        id: "b23_24", chapter: "C6", chapterName: "CHƯƠNG VI. TỪ TẾ BÀO ĐẾN CƠ THỂ",
+        title: "Bài 23 & 24. Tổ chức cơ thể đa bào", tag: "Mô – Cơ quan – Hệ cơ quan",
+        blocks: [
+          {
+            label: "Sơ đồ các cấp tổ chức từ thấp đến cao",
+            items: [
+              "Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể."
+            ]
+          },
+          {
+            label: "Đặc điểm từng cấp tổ chức",
+            items: [
+              "Mô: nhóm tế bào cùng chức năng (người: mô liên kết, mô cơ, mô biểu bì; thực vật: mô biểu bì, mô mạch gỗ, mô mạch rây).",
+              "Cơ quan: các mô cùng thực hiện một hoạt động sống (người: não, tim, phổi, dạ dày, ruột, gan, thận; thực vật: rễ, thân, lá, hoa...).",
+              "Hệ cơ quan: nhiều cơ quan phối hợp thực hiện một quá trình sống (người: tiêu hoá, hô hấp, tuần hoàn, thần kinh, bài tiết, cơ...; thực vật: hệ rễ, hệ chồi)."
+            ]
+          }
+        ]
+      }
+    ];
+
+    const FLASHCARDS = [
+      { q: "Khoa học tự nhiên nghiên cứu đối tượng nào?", a: ["Nghiên cứu các hiện tượng tự nhiên", "Tìm ra tính chất và quy luật của các hiện tượng tự nhiên"] },
+      { q: "Dấu hiệu đặc trưng phân biệt vật sống với vật không sống?", a: ["Vật sống có khả năng trao đổi chất, lớn lên, sinh sản, cảm ứng, vận động, bài tiết", "Vật không sống không có các khả năng này"] },
+      { q: "Độ phóng đại của kính lúp và kính hiển vi quang học?", a: ["Kính lúp: khoảng 3 – 20 lần (xem vật nhỏ)", "Kính hiển vi quang học: khoảng 40 – 3 000 lần (xem tế bào, vi khuẩn...)"] },
+      { q: "Giới hạn đo (GHĐ) và độ chia nhỏ nhất (ĐCNN) của thước là gì?", a: ["GHĐ: độ dài lớn nhất ghi trên thước", "ĐCNN: độ dài giữa hai vạch chia liên tiếp trên thước"] },
+      { q: "Đơn vị cơ bản trong hệ SI của chiều dài, khối lượng, thời gian?", a: ["Chiều dài: mét (m)", "Khối lượng: kilôgam (kg)", "Thời gian: giây (s)"] },
+      { q: "Nhiệt độ của nước đá đang tan và hơi nước đang sôi theo °C?", a: ["Nước đá đang tan: 0 °C", "Hơi nước đang sôi: 100 °C (ở áp suất chuẩn)"] },
+      { q: "Công thức đổi nhiệt độ từ °C sang °F?", a: ["t(°F) = t(°C) × 1,8 + 32", "Ví dụ: 0 °C = 32 °F; 100 °C = 212 °F"] },
+      { q: "Cơ sở chế tạo nhiệt kế chất lỏng thông thường?", a: ["Dựa vào sự nở vì nhiệt của chất lỏng", "Nóng lên chất lỏng nở ra, lạnh đi chất lỏng co lại"] },
+      { q: "Phân biệt tính chất vật lí và tính chất hoá học?", a: ["Tính chất vật lí: không tạo chất mới (thể, màu, mùi, vị, tính tan, nóng chảy, sôi, dẫn điện/nhiệt)", "Tính chất hoá học: biến đổi tạo ra chất mới (cháy, gỉ sắt...)"] },
+      { q: "So sánh đặc điểm hình dạng và khả năng nén của 3 thể?", a: ["Rắn: hình dạng cố định, rất khó nén", "Lỏng: theo phần vật chứa, khó nén", "Khí: theo vật chứa, dễ nén, dễ lan toả mọi hướng"] },
+      { q: "Sự bay hơi khác sự sôi ở điểm nào?", a: ["Bay hơi: xảy ra trên bề mặt chất lỏng, ở mọi nhiệt độ", "Sôi: xảy ra cả trên bề mặt và trong lòng chất lỏng, chỉ ở nhiệt độ sôi xác định"] },
+      { q: "Thành phần phần trăm theo thể tích của không khí?", a: ["78% nitrogen", "21% oxygen", "1% carbon dioxide, hơi nước và các khí khác"] },
+      { q: "Vai trò chính của khí oxygen đối với sự sống và sản xuất?", a: ["Cần cho quá trình hô hấp của động vật, thực vật", "Cần cho sự cháy và quá trình đốt nhiên liệu"] },
+      { q: "Ý nghĩa chu trình 3R (Reduce – Reuse – Recycle)?", a: ["Reduce: giảm thiểu rác thải", "Reuse: tái sử dụng đồ dùng", "Recycle: tái chế vật liệu"] },
+      { q: "Vì sao không nên tái sử dụng chai nhựa PETE (số 1)?", a: ["Là loại nhựa chỉ dùng 1 lần", "Dùng lại dễ làm tăng nguy cơ giải phóng chất không an toàn gây hại sức khoẻ"] },
+      { q: "Nhiên liệu hoá thạch gồm những loại nào? Vì sao cần tiết kiệm?", a: ["Gồm: than đá, dầu mỏ, khí thiên nhiên", "Mất hàng triệu năm hình thành, không tái tạo được, dễ cạn kiệt và gây ô nhiễm"] },
+      { q: "Vai trò của 4 nhóm chất dinh dưỡng chính?", a: ["Carbohydrate: cung cấp năng lượng chủ yếu (chất xơ hỗ trợ tiêu hoá)", "Protein: cấu tạo, duy trì, phát triển cơ thể", "Lipid: dự trữ năng lượng, chống lạnh, giúp hấp thu vitamin tan trong dầu", "Vitamin & chất khoáng: lượng nhỏ nhưng thiết yếu cho trao đổi chất"] },
+      { q: "Phân biệt dung dịch, huyền phù và nhũ tương?", a: ["Dung dịch: hỗn hợp đồng nhất, trong suốt (nước đường)", "Huyền phù: hạt rắn lơ lửng trong chất lỏng (nước phù sa)", "Nhũ tương: giọt lỏng lơ lửng trong chất lỏng khác (sữa)"] },
+      { q: "Ảnh hưởng của nhiệt độ đến độ tan của chất rắn và chất khí?", a: ["Chất rắn: tăng nhiệt độ tan nhanh và nhiều hơn", "Chất khí: tăng nhiệt độ tan ít hơn"] },
+      { q: "Các cách tách chất: lọc, cô cạn, chiết dùng khi nào?", a: ["Lọc: tách chất rắn không tan khỏi chất lỏng", "Cô cạn: tách chất rắn tan khỏi dung dịch bằng cách làm bay hơi dung môi", "Chiết: tách hai chất lỏng không tan vào nhau và tách lớp"] },
+      { q: "3 thành phần chính của tế bào và chức năng?", a: ["Màng tế bào: bao bọc, trao đổi chất với môi trường", "Tế bào chất: nơi diễn ra phần lớn hoạt động trao đổi chất", "Nhân/vùng nhân: chứa vật chất di truyền, điều khiển hoạt động sống"] },
+      { q: "Tế bào thực vật khác tế bào động vật ở những điểm nào?", a: ["Có thành tế bào (định hình, bảo vệ, cứng cáp)", "Có lục lạp (chứa diệp lục quang hợp)", "Có không bào lớn"] },
+      { q: "Cơ thể đơn bào khác cơ thể đa bào ra sao?", a: ["Đơn bào: chỉ 1 tế bào, tự thực hiện mọi chức năng sống (vi khuẩn, trùng biến hình...)", "Đa bào: nhiều tế bào chuyên hoá và phối hợp chức năng (thực vật, động vật, người)"] },
+      { q: "Thứ tự các cấp tổ chức của cơ thể đa bào từ thấp đến cao?", a: ["Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể"] }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      {
+        q: "Câu 1. Phân biệt vật sống và vật không sống. Cho 3 ví dụ cho mỗi loại.",
+        ans: [
+          "Vật sống có khả năng trao đổi chất với môi trường, lớn lên, sinh sản, cảm ứng, vận động, bài tiết. Ví dụ: con người, cây lúa, con cá.",
+          "Vật không sống không có các khả năng trên. Ví dụ: cái bàn, hòn đá, chiếc xe đạp."
+        ]
+      },
+      {
+        q: "Câu 2. Nêu các bước sử dụng kính hiển vi quang học để quan sát tiêu bản tế bào.",
+        ans: [
+          "Bước 1: Chọn vật kính thích hợp (ví dụ 10x hoặc 40x).",
+          "Bước 2: Điều chỉnh ánh sáng cho phù hợp.",
+          "Bước 3: Đặt tiêu bản lên bàn kính, kẹp giữ; vặn ốc to hạ vật kính gần sát tiêu bản (tránh chạm vào tiêu bản).",
+          "Bước 4: Mắt nhìn vào thị kính, vặn ốc to nâng vật kính lên từ từ đến khi nhìn thấy mẫu vật.",
+          "Bước 5: Vặn ốc nhỏ thật chậm đến khi thấy mẫu vật thật rõ nét."
+        ]
+      },
+      {
+        q: "Câu 3. Nêu đơn vị cơ bản và dụng cụ đo chiều dài, khối lượng, thời gian, nhiệt độ. Trình bày các bước đo chiều dài quyển sách bằng thước thẳng.",
+        ans: [
+          "Đơn vị cơ bản: chiều dài là mét (m), khối lượng là kilôgam (kg), thời gian là giây (s), nhiệt độ thường dùng độ C (°C).",
+          "Dụng cụ: thước, cân, đồng hồ, nhiệt kế.",
+          "5 bước đo chiều dài: (1) Ước lượng chọn thước có GHĐ và ĐCNN phù hợp; (2) Đặt thước dọc theo sách, vạch 0 ngang một đầu sách; (3) Mắt nhìn vuông góc với cạnh thước ở đầu kia; (4) Đọc theo vạch chia gần nhất; (5) Ghi kết quả theo ĐCNN."
+        ]
+      },
+      {
+        q: "Câu 4. Thế nào là tính chất vật lí và tính chất hoá học của chất? Cho ví dụ minh hoạ.",
+        ans: [
+          "Tính chất vật lí là các tính chất không liên quan đến sự tạo thành chất mới (thể, màu sắc, mùi, vị, tính tan, nhiệt độ nóng chảy/sôi, dẫn điện/nhiệt). Ví dụ: nước lỏng không màu, sôi ở 100 °C.",
+          "Tính chất hoá học thể hiện ở sự biến đổi của chất tạo ra chất mới. Ví dụ: đun nóng đường làm đường biến đổi thành chất khác; sắt để lâu bị gỉ."
+        ]
+      },
+      {
+        q: "Câu 5. Kể tên các quá trình chuyển thể của chất. Giải thích hiện tượng tạo thành mây và mưa trong tự nhiên.",
+        ans: [
+          "Các quá trình chuyển thể: nóng chảy, đông đặc, hoá hơi (bay hơi, sôi), ngưng tụ.",
+          "Nước trên bề mặt Trái Đất bay hơi (lỏng → hơi) bay lên cao; gặp lạnh thì ngưng tụ (hơi → lỏng) thành các giọt nước nhỏ tạo thành mây; khi giọt nước lớn, nặng sẽ rơi xuống tạo thành mưa."
+        ]
+      },
+      {
+        q: "Câu 6. Nêu thành phần của không khí, nguyên nhân gây ô nhiễm không khí và 4 biện pháp bảo vệ môi trường không khí.",
+        ans: [
+          "Thành phần theo thể tích: 78% nitrogen, 21% oxygen, 1% carbon dioxide, hơi nước và các khí khác.",
+          "Nguyên nhân ô nhiễm: khí thải nhà máy, phương tiện giao thông, rác thải, cháy rừng, núi lửa...",
+          "4 biện pháp: trồng và bảo vệ cây xanh; đi phương tiện công cộng; không xả rác bừa bãi; sử dụng nguồn năng lượng sạch / tiết kiệm điện."
+        ]
+      },
+      {
+        q: "Câu 7. Giải thích vì sao lõi dây điện làm bằng kim loại (như đồng) nhưng vỏ bọc làm bằng nhựa/cao su, còn xoong nồi làm bằng kim loại nhưng quai cầm thường bọc nhựa hoặc gỗ.",
+        ans: [
+          "Kim loại dẫn điện tốt nên làm lõi dây dẫn điện; nhựa và cao su cách điện tốt nên làm vỏ bọc để đảm bảo an toàn, tránh điện giật.",
+          "Kim loại dẫn nhiệt tốt giúp truyền nhiệt nhanh khi nấu ăn; nhựa và gỗ dẫn nhiệt kém (cách nhiệt) nên làm quai cầm để tránh bị bỏng."
+        ]
+      },
+      {
+        q: "Câu 8. Phân biệt dung dịch, huyền phù và nhũ tương. Nêu cách tách: (a) nước lẫn cát; (b) nước muối; (c) dầu ăn lẫn nước.",
+        ans: [
+          "Dung dịch là hỗn hợp đồng nhất (nước đường); huyền phù là hạt rắn lơ lửng trong chất lỏng (nước phù sa); nhũ tương là giọt lỏng lơ lửng trong chất lỏng khác (sữa).",
+          "(a) Nước lẫn cát: lắng, gạn hoặc lọc qua phễu có giấy lọc.",
+          "(b) Nước muối: cô cạn (đun nóng cho nước bay hơi hết, thu được muối rắn).",
+          "(c) Dầu ăn lẫn nước: chiết bằng phễu chiết (dầu nổi lên trên, mở khoá từ từ cho nước chảy xuống trước)."
+        ]
+      },
+      {
+        q: "Câu 9. Nêu cấu tạo và chức năng 3 thành phần chính của tế bào. Điểm khác nhau giữa tế bào nhân sơ và nhân thực; giữa tế bào thực vật và động vật?",
+        ans: [
+          "Màng tế bào: bao bọc, trao đổi chất với môi trường. Tế bào chất: nơi diễn ra phần lớn hoạt động trao đổi chất. Nhân/vùng nhân: chứa vật chất di truyền, điều khiển hoạt động sống.",
+          "Nhân sơ chưa có màng nhân (chỉ có vùng nhân) và không có bào quan có màng bao bọc; nhân thực đã có màng nhân và các bào quan có màng bao bọc.",
+          "Tế bào thực vật có thêm thành tế bào, lục lạp và không bào lớn so với tế bào động vật."
+        ]
+      },
+      {
+        q: "Câu 10. Một tế bào phân chia liên tiếp 4 lần tạo ra bao nhiêu tế bào con? Nêu ý nghĩa của sự lớn lên và sinh sản của tế bào.",
+        ans: [
+          "Số tế bào con tạo thành: 2⁴ = 16 tế bào con (1 → 2 → 4 → 8 → 16).",
+          "Ý nghĩa: làm tăng kích thước và số lượng tế bào giúp cơ thể sinh vật lớn lên, phát triển; đồng thời tạo tế bào mới thay thế các tế bào già, chết hoặc bị tổn thương."
+        ]
+      },
+      {
+        q: "Câu 11. Phân biệt cơ thể đơn bào và đa bào. Viết sơ đồ các cấp tổ chức của cơ thể đa bào và cho ví dụ.",
+        ans: [
+          "Cơ thể đơn bào chỉ gồm 1 tế bào thực hiện mọi chức năng sống (vi khuẩn, trùng biến hình...); cơ thể đa bào gồm nhiều tế bào phối hợp chức năng (cây xanh, con mèo, con người...).",
+          "Sơ đồ: Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể. Ví dụ ở người: tế bào cơ → mô cơ → dạ dày → hệ tiêu hoá → cơ thể người."
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { id: 1, lvl: "basic", q: "Lĩnh vực nào của Khoa học tự nhiên nghiên cứu về vật sống?", opts: ["Vật lí học", "Hoá học", "Sinh học", "Khoa học Trái Đất"], ans: 2, exp: "Sinh học là lĩnh vực nghiên cứu về vật sống." },
+      { id: 2, lvl: "basic", q: "Vật nào sau đây là vật sống?", opts: ["Cái bàn gỗ", "Cây lúa đang phát triển", "Viên đá cuội", "Chiếc xe đạp"], ans: 1, exp: "Cây lúa có khả năng trao đổi chất, lớn lên và sinh sản nên là vật sống." },
+      { id: 3, lvl: "basic", q: "Khi làm thí nghiệm trong phòng thực hành, hành động nào là không an toàn?", opts: ["Mặc gọn gàng, buộc tóc cao", "Đeo kính bảo vệ mắt", "Tự ý nếm hoặc ngửi trực tiếp hoá chất", "Thu gom chất thải đúng nơi quy định"], ans: 2, exp: "Tuyệt đối không nếm hoặc ngửi trực tiếp hoá chất vì có thể gây ngộ độc, bỏng." },
+      { id: 4, lvl: "basic", q: "Kí hiệu cảnh báo có hình tia sét trên nền tam giác màu vàng cảnh báo điều gì?", opts: ["Chất độc", "Nguồn điện nguy hiểm", "Chất dễ cháy", "Dụng cụ sắc nhọn"], ans: 1, exp: "Hình tia sét trong tam giác cảnh báo nguy hiểm về điện." },
+      { id: 5, lvl: "basic", q: "Kính lúp thông dụng có khả năng phóng to ảnh khoảng bao nhiêu lần?", opts: ["Từ 1 đến 2 lần", "Từ 3 đến 20 lần", "Từ 40 đến 3 000 lần", "Trên 5 000 lần"], ans: 1, exp: "Kính lúp phóng to khoảng từ 3 đến 20 lần." },
+      { id: 6, lvl: "basic", q: "Để quan sát tế bào biểu bì lá cây hoặc vảy hành tây, ta cần dùng dụng cụ nào?", opts: ["Mắt thường", "Kính lúp cầm tay", "Kính hiển vi quang học", "Ống nhòm"], ans: 2, exp: "Tế bào có kích thước rất nhỏ nên cần dùng kính hiển vi quang học." },
+      { id: 7, lvl: "basic", q: "Đơn vị cơ bản đo chiều dài trong Hệ đơn vị đo lường hợp pháp của nước ta là:", opts: ["Xentimét (cm)", "Đềximét (dm)", "Mét (m)", "Kilômét (km)"], ans: 2, exp: "Đơn vị cơ bản đo chiều dài là mét, kí hiệu là m." },
+      { id: 8, lvl: "basic", q: "Giới hạn đo (GHĐ) của thước là:", opts: ["Độ dài giữa hai vạch chia liên tiếp", "Độ dài lớn nhất ghi trên thước", "Độ dài nhỏ nhất ghi trên thước", "Chiều dài của vật cần đo"], ans: 1, exp: "GHĐ của thước là độ dài lớn nhất ghi trên thước." },
+      { id: 9, lvl: "basic", q: "Độ chia nhỏ nhất (ĐCNN) của thước là:", opts: ["Độ dài lớn nhất ghi trên thước", "Khoảng cách từ vạch 0 đến cuối thước", "Độ dài giữa hai vạch chia liên tiếp trên thước", "Sai số của phép đo"], ans: 2, exp: "ĐCNN là độ dài giữa hai vạch chia liên tiếp trên thước." },
+      { id: 10, lvl: "basic", q: "Đơn vị cơ bản đo khối lượng trong hệ SI là:", opts: ["Gam (g)", "Lạng (hg)", "Kilôgam (kg)", "Tấn (t)"], ans: 2, exp: "Đơn vị cơ bản đo khối lượng là kilôgam, kí hiệu là kg." },
+      { id: 11, lvl: "basic", q: "Khi dùng cân đồng hồ, thao tác nào sau đây là đúng?", opts: ["Đặt cân ở nơi nghiêng", "Nhìn chếch sang trái khi đọc kim", "Vặn ốc điều chỉnh để kim cân chỉ đúng vạch số 0 trước khi cân", "Đặt vật vượt quá GHĐ của cân"], ans: 2, exp: "Trước khi cân cần chỉnh kim về đúng vạch số 0 trên mặt cân." },
+      { id: 12, lvl: "basic", q: "Đơn vị cơ bản đo thời gian là:", opts: ["Phút (min)", "Giờ (h)", "Giây (s)", "Ngày"], ans: 2, exp: "Đơn vị cơ bản đo thời gian là giây, kí hiệu là s." },
+      { id: 13, lvl: "basic", q: "Trong thang Xen-xi-út, nhiệt độ nước đá đang tan và hơi nước đang sôi (áp suất chuẩn) là:", opts: ["0 °C và 100 °C", "32 °F và 212 °F", "10 °C và 90 °C", "-10 °C và 100 °C"], ans: 0, exp: "Nước đá đang tan ở 0 °C và hơi nước đang sôi ở 100 °C." },
+      { id: 14, lvl: "basic", q: "Nhiệt kế chất lỏng thông thường được chế tạo dựa trên hiện tượng nào?", opts: ["Nở vì nhiệt của chất rắn", "Nở vì nhiệt của chất lỏng", "Co lại khi nóng lên của chất khí", "Đông đặc của nước"], ans: 1, exp: "Chất lỏng nở ra khi nóng lên và co lại khi lạnh đi." },
+      { id: 15, lvl: "basic", q: "Vật thể nào sau đây là vật thể tự nhiên?", opts: ["Chiếc cốc thuỷ tinh", "Núi đá vôi", "Quyển vở", "Cái ghế nhựa"], ans: 1, exp: "Núi đá vôi có sẵn trong tự nhiên nên là vật thể tự nhiên." },
+      { id: 16, lvl: "basic", q: "Đặc điểm nào sau đây là tính chất vật lí của chất?", opts: ["Củi gỗ cháy tạo thành than và khí", "Đinh sắt để lâu bị gỉ", "Nước tinh khiết không màu, không mùi, sôi ở 100 °C", "Đun nóng đường chuyển thành chất màu đen có mùi khét"], ans: 2, exp: "Màu sắc, mùi và nhiệt độ sôi là tính chất vật lí (không tạo chất mới)." },
+      { id: 17, lvl: "basic", q: "Chất ở thể rắn có đặc điểm nào sau đây?", opts: ["Dễ bị nén, lan toả mọi hướng", "Có hình dạng cố định, rất khó nén", "Có hình dạng của vật chứa, dễ chảy tràn", "Không có hình dạng riêng, dễ nén"], ans: 1, exp: "Chất rắn có hình dạng cố định, không tự chảy và rất khó nén." },
+      { id: 18, lvl: "basic", q: "Quá trình chất chuyển từ thể lỏng sang thể rắn gọi là:", opts: ["Sự nóng chảy", "Sự đông đặc", "Sự hoá hơi", "Sự ngưng tụ"], ans: 1, exp: "Lỏng sang rắn là sự đông đặc." },
+      { id: 19, lvl: "basic", q: "Quá trình chất chuyển từ thể hơi sang thể lỏng gọi là:", opts: ["Sự ngưng tụ", "Sự bay hơi", "Sự sôi", "Sự nóng chảy"], ans: 0, exp: "Hơi sang lỏng là sự ngưng tụ." },
+      { id: 20, lvl: "basic", q: "Trong không khí khô sạch (gần đúng theo thể tích), khí oxygen chiếm khoảng:", opts: ["78%", "21%", "1%", "50%"], ans: 1, exp: "Oxygen chiếm khoảng 21% thể tích không khí, nitrogen chiếm khoảng 78%." },
+      { id: 21, lvl: "basic", q: "Khí nào cần thiết cho hô hấp của sinh vật và sự cháy?", opts: ["Nitrogen", "Carbon dioxide", "Oxygen", "Hơi nước"], ans: 2, exp: "Oxygen duy trì sự hô hấp và sự cháy." },
+      { id: 22, lvl: "basic", q: "Vật liệu nào sau đây dẫn điện và dẫn nhiệt tốt?", opts: ["Nhựa", "Gỗ", "Kim loại", "Cao su"], ans: 2, exp: "Kim loại thường dẫn điện và dẫn nhiệt tốt." },
+      { id: 23, lvl: "basic", q: "Trong chu trình 3R, dùng lại chai lọ sạch để đựng đồ thuộc bước nào?", opts: ["Reduce (Giảm thiểu)", "Reuse (Tái sử dụng)", "Recycle (Tái chế)", "Refuse (Từ chối)"], ans: 1, exp: "Reuse là tái sử dụng đồ dùng." },
+      { id: 24, lvl: "basic", q: "Nhiên liệu nào sau đây tồn tại ở thể khí?", opts: ["Than đá", "Củi gỗ", "Xăng", "Khí thiên nhiên"], ans: 3, exp: "Khí thiên nhiên (và gas) là nhiên liệu ở thể khí." },
+      { id: 25, lvl: "basic", q: "Nhóm chất dinh dưỡng nào cung cấp năng lượng chính cho cơ thể?", opts: ["Carbohydrate (tinh bột, đường)", "Vitamin", "Chất khoáng", "Nước"], ans: 0, exp: "Tinh bột, đường thuộc nhóm carbohydrate là nguồn cung cấp năng lượng chủ yếu." },
+      { id: 26, lvl: "basic", q: "Hỗn hợp đồng nhất của dung môi và chất tan, thường trong suốt gọi là:", opts: ["Huyền phù", "Nhũ tương", "Dung dịch", "Chất tinh khiết"], ans: 2, exp: "Dung dịch là hỗn hợp đồng nhất gồm dung môi và chất tan." },
+      { id: 27, lvl: "basic", q: "Nước bột sắn dây hoặc nước phù sa để lâu có hạt chất rắn lơ lửng thuộc loại:", opts: ["Dung dịch", "Huyền phù", "Nhũ tương", "Chất tinh khiết"], ans: 1, exp: "Huyền phù gồm các hạt chất rắn lơ lửng trong chất lỏng." },
+      { id: 28, lvl: "basic", q: "Tế bào được gọi là đơn vị cơ bản của sự sống vì:", opts: ["Tế bào có kích thước rất lớn", "Mọi cơ thể sống cấu tạo từ tế bào và tế bào thực hiện đầy đủ các quá trình sống cơ bản", "Chỉ động vật mới có tế bào", "Tế bào không cần trao đổi chất"], ans: 1, exp: "Mọi sinh vật đều cấu tạo từ tế bào và tế bào thực hiện các quá trình sống cơ bản." },
+      { id: 29, lvl: "basic", q: "Thành phần nào có ở mọi tế bào và tham gia trao đổi chất với môi trường?", opts: ["Thành tế bào", "Lục lạp", "Màng tế bào", "Không bào lớn"], ans: 2, exp: "Màng tế bào có ở mọi tế bào, bao bọc tế bào chất và trao đổi chất." },
+      { id: 30, lvl: "basic", q: "Sinh vật nào sau đây là cơ thể đa bào?", opts: ["Vi khuẩn", "Trùng biến hình", "Trùng roi xanh", "Cây hoa mai"], ans: 3, exp: "Cây hoa mai gồm nhiều tế bào phối hợp chức năng nên là cơ thể đa bào." },
+      { id: 31, lvl: "hard", q: "Dùng thước có ĐCNN là 1 mm để đo chiều dài bàn học, ghi kết quả theo đơn vị cm đúng cách là:", opts: ["120 cm", "120,0 cm", "1,2 m", "12 cm"], ans: 1, exp: "1 mm = 0,1 cm; ghi theo ĐCNN 0,1 cm nên viết 120,0 cm." },
+      { id: 32, lvl: "hard", q: "Đo chiếc lá từ vạch 0 đến khoảng 5,3 cm nhưng đặt mắt nhìn lệch sang phải. Kết quả đọc được sẽ:", opts: ["Nhỏ hơn giá trị thực", "Lớn hơn giá trị thực", "Bằng chính xác giá trị thực", "Không thay đổi"], ans: 1, exp: "Nhìn lệch sang phải ở đầu kia dễ đọc lớn hơn giá trị thực." },
+      { id: 33, lvl: "hard", q: "Nhúng tay trái vào nước lạnh, tay phải vào nước ấm rồi cùng nhúng vào nước nguội. Điều này cho thấy:", opts: ["Giác quan có thể cảm nhận sai lệch về độ nóng/lạnh", "Cả hai tay đều thấy nước nguội như nhau", "Nước nguội tự nóng lên", "Tay phải bị tê"], ans: 0, exp: "Cảm giác nóng lạnh của tay phụ thuộc trạng thái trước đó, giác quan có thể cảm nhận sai." },
+      { id: 34, lvl: "hard", q: "Nhiệt độ nóng chảy của sắt là 1 538 °C, thiếc là 232 °C, thuỷ ngân là -39 °C. Ở 25 °C, chất nào ở thể lỏng?", opts: ["Sắt", "Thiếc", "Thuỷ ngân", "Cả ba đều ở thể rắn"], ans: 2, exp: "Ở 25 °C, thuỷ ngân đã nóng chảy từ -39 °C nên tồn tại ở thể lỏng." },
+      { id: 35, lvl: "hard", q: "Vì sao ở trên núi cao nước sôi ở nhiệt độ thấp hơn 100 °C và nấu cơm lâu chín hơn?", opts: ["Áp suất khí quyển thấp hơn nên nước sôi ở nhiệt độ thấp hơn, truyền nhiệt chậm hơn", "Trên núi cao không có nước", "Nước trên núi cao không bao giờ sôi", "Gạo núi cao cứng hơn"], ans: 0, exp: "Áp suất thấp làm nhiệt độ sôi giảm nên nhiệt độ đun thấp hơn 100 °C, nấu lâu chín." },
+      { id: 36, lvl: "hard", q: "Trong thí nghiệm đốt nến trong cốc úp trên chậu nước vôi trong (Hình 11.5 SGK), nước dâng lên chiếm khoảng:", opts: ["Khoảng 1/2 chiều cao cốc", "Khoảng 1/5 chiều cao phần cốc chứa khí ban đầu", "Khoảng 4/5 chiều cao cốc", "Toàn bộ chiều cao cốc"], ans: 1, exp: "Oxygen chiếm khoảng 1/5 (khoảng 21%) thể tích không khí nên nước dâng lên khoảng 1/5." },
+      { id: 37, lvl: "hard", q: "Nhận định: 'CO₂ không độc nhưng nếu tăng cao trong không khí thì vẫn gây ô nhiễm và hại sức khoẻ' là:", opts: ["Sai vì CO₂ không độc", "Đúng vì làm thay đổi thành phần không khí, gây ngột ngạt và góp phần làm Trái Đất ấm lên", "Sai vì cây hấp thụ hết ngay lập tức", "Đúng vì CO₂ gây mưa acid"], ans: 1, exp: "Thành phần không khí bị thay đổi (tăng CO₂, giảm O₂) gây ô nhiễm và ảnh hưởng môi trường, sức khoẻ." },
+      { id: 38, lvl: "hard", q: "Vì sao cà rốt, cà chua nên được xào hoặc nấu cùng một lượng dầu/mỡ hợp lí?", opts: ["Để rau củ đỡ cháy", "Vì vitamin A tan trong chất béo nên dầu/mỡ giúp cơ thể hấp thu vitamin A tốt hơn", "Để tăng lượng chất xơ", "Để giảm vị ngọt"], ans: 1, exp: "Vitamin A thuộc nhóm tan trong chất béo, cần chất béo để hấp thu hiệu quả." },
+      { id: 39, lvl: "hard", q: "Trình tự hợp lí nhất để tách riêng muối ăn khô và cát khô từ hỗn hợp muối lẫn cát là:", opts: ["Lọc → Hoà tan → Cô cạn", "Hoà tan vào nước, khuấy đều → Lọc giữ cát, thu nước muối → Cô cạn nước muối thu muối ăn", "Chiết → Lọc", "Đun nóng trực tiếp"], ans: 1, exp: "Muối tan trong nước, cát không tan: hoà tan, lọc bỏ cát, rồi cô cạn thu muối." },
+      { id: 40, lvl: "hard", q: "Dầu ăn nhẹ hơn nước và nổi lên trên. Khi tách bằng phễu chiết, thao tác đúng là:", opts: ["Mở khoá từ từ cho lớp nước ở dưới chảy xuống trước, khoá lại khi lớp dầu chạm khoá", "Cho dầu chảy xuống trước", "Lắc mạnh khi mở khoá", "Đun sôi trong phễu chiết"], ans: 0, exp: "Rút lớp chất lỏng nặng ở dưới trước, khoá lại ngay khi ranh giới chạm khoá." },
+      { id: 41, lvl: "hard", q: "Khi hoà tan đường vào nước, cách làm nào sau đây KHÔNG giúp đường tan nhanh hơn?", opts: ["Khuấy đều dung dịch", "Dùng nước nóng thay nước lạnh", "Nghiền đường thành hạt nhỏ mịn", "Cho thêm nhiều nước đá vào cốc"], ans: 3, exp: "Nước đá làm nhiệt độ giảm nên chất rắn tan chậm hơn." },
+      { id: 42, lvl: "hard", q: "Khác với chất rắn, khi tăng nhiệt độ thì độ tan của chất khí trong nước:", opts: ["Tăng lên", "Giảm đi (tan ít hơn)", "Không đổi", "Biến thành chất rắn"], ans: 1, exp: "Nhiệt độ càng cao, chất khí càng khó tan (tan ít hơn) trong chất lỏng." },
+      { id: 43, lvl: "hard", q: "Vì sao không nên tái sử dụng nhiều lần chai nhựa dùng một lần (PETE – số 1)?", opts: ["Dễ vỡ khi rơi", "Dễ làm tăng nguy cơ giải phóng chất không an toàn từ nhựa vào thực phẩm, hại sức khoẻ", "Dẫn điện tốt", "Tan trong nước"], ans: 1, exp: "Nhựa số 1 (PETE) chỉ dùng 1 lần; dùng lại có thể gây hại sức khoẻ." },
+      { id: 44, lvl: "hard", q: "Vì sao than đá được xem là nhiên liệu hoá thạch gây ô nhiễm nhất trong các nhiên liệu phổ biến?", opts: ["Không cháy được", "Chứa nhiều tạp chất nên khi cháy sinh ra nhiều chất độc hại và khói bụi hơn", "Nhẹ hơn không khí", "Chỉ có ở dưới biển"], ans: 1, exp: "Than đá chứa nhiều tạp chất nên khi đốt cháy sinh nhiều khí độc hại và bụi." },
+      { id: 45, lvl: "hard", q: "Điểm khác nhau cơ bản giữa tế bào nhân sơ và tế bào nhân thực là:", opts: ["Nhân sơ có nhân hoàn chỉnh, nhân thực không có", "Nhân sơ chưa có màng nhân và chưa có bào quan có màng bao bọc; nhân thực đã có màng nhân và bào quan có màng bao bọc", "Nhân sơ chỉ có ở thực vật", "Nhân thực không có màng tế bào"], ans: 1, exp: "Nhân sơ chưa có màng nhân (chỉ có vùng nhân) và không có bào quan có màng bao bọc." },
+      { id: 46, lvl: "hard", q: "Thành phần nào của tế bào thực vật giúp cây cứng cáp, giữ hình dạng ổn định dù không có xương?", opts: ["Màng tế bào", "Thành tế bào", "Nhân tế bào", "Tế bào chất"], ans: 1, exp: "Thành tế bào bao bọc bên ngoài màng tế bào, giúp định hình và bảo vệ tế bào thực vật." },
+      { id: 47, lvl: "hard", q: "Một tế bào ban đầu phân chia liên tiếp 4 lần sẽ tạo ra bao nhiêu tế bào con?", opts: ["4 tế bào", "8 tế bào", "16 tế bào", "32 tế bào"], ans: 2, exp: "Sau 4 lần phân chia: 2⁴ = 16 tế bào con." },
+      { id: 48, lvl: "hard", q: "Nếu tế bào phân chia liên tục không kiểm soát trong cơ thể có thể dẫn đến:", opts: ["Cơ thể ngừng lớn hoàn toàn", "Hình thành các khối u, ảnh hưởng chức năng bình thường của cơ thể", "Tế bào biến mất", "Không ảnh hưởng gì"], ans: 1, exp: "Phân chia tế bào mất kiểm soát có thể tạo nên các khối u." },
+      { id: 49, lvl: "hard", q: "Vì sao cơ thể đa bào cần có các tế bào và cơ quan chuyên hoá chức năng?", opts: ["Cơ thể lớn có tỉ lệ diện tích bề mặt/thể tích nhỏ nên trao đổi chất trực tiếp qua bề mặt không đủ nhanh", "Tế bào đa bào không có nhân", "Cơ thể đa bào không hô hấp", "Tế bào lớn không thấy được"], ans: 0, exp: "Kích thước lớn khiến trao đổi chất qua bề mặt không đủ cho mọi hoạt động sống nên cần chuyên hoá." },
+      { id: 50, lvl: "hard", q: "Trong cơ thể người, dạ dày và hệ tiêu hoá thuộc các cấp tổ chức nào?", opts: ["Mô và cơ quan", "Cơ quan và hệ cơ quan", "Tế bào và cơ thể", "Hệ cơ quan và cơ thể"], ans: 1, exp: "Dạ dày là cơ quan; hệ tiêu hoá gồm nhiều cơ quan phối hợp nên là hệ cơ quan." }
+    ];
+
+    const EXAM_TIPS = [
+      {
+        title: "1. Các quy trình hay ra trong đề thi",
+        items: [
+          "5 bước đo chiều dài: Ước lượng chọn thước → Đặt thước (vạch 0 ngang một đầu) → Nhìn vuông góc → Đọc vạch gần nhất → Ghi theo ĐCNN.",
+          "5 bước dùng kính hiển vi: Chọn vật kính → Chỉnh ánh sáng → Đặt tiêu bản, hạ vật kính bằng ốc to (không chạm) → Nhìn thị kính, nâng vật kính bằng ốc to → Chỉnh ốc nhỏ cho rõ nét.",
+          "4 cách tách chất: Lắng/gạn (rắn nặng lắng xuống), Lọc (rắn không tan qua giấy lọc), Cô cạn (bay hơi dung môi thu chất rắn tan), Chiết (tách 2 chất lỏng không tan tách lớp)."
+        ]
+      },
+      {
+        title: "2. Giải thích hiện tượng thực tế thường gặp",
+        items: [
+          "Nấu cơm trên núi cao lâu chín: áp suất khí quyển thấp hơn nên nước sôi ở nhiệt độ thấp hơn 100 °C.",
+          "Xào/nấu cà rốt, cà chua với dầu/mỡ: vitamin A tan trong chất béo nên dầu/mỡ giúp cơ thể hấp thu vitamin A tốt hơn.",
+          "Không tái sử dụng chai nhựa PETE (số 1): chỉ dùng 1 lần, dùng lại dễ làm tăng nguy cơ giải phóng chất không an toàn.",
+          "Giác quan có thể cảm nhận sai: ví dụ nhúng tay trái vào nước lạnh, tay phải vào nước ấm rồi cùng nhúng vào nước nguội."
+        ]
+      },
+      {
+        title: "3. Phân biệt nhanh dễ nhầm lẫn",
+        items: [
+          "Tính chất vật lí (không tạo chất mới: sôi, nóng chảy, màu, mùi, tính tan) ≠ Tính chất hoá học (tạo chất mới: cháy, gỉ sắt, nung đá vôi).",
+          "Bay hơi (trên bề mặt, mọi nhiệt độ) ≠ Sôi (cả bề mặt và trong lòng chất lỏng, chỉ ở nhiệt độ sôi xác định).",
+          "Tế bào nhân sơ (chưa có màng nhân, không có bào quan có màng bao bọc) ≠ Tế bào nhân thực (có màng nhân và bào quan có màng bao bọc).",
+          "Cơ thể đơn bào (1 tế bào) ≠ Cơ thể đa bào (nhiều tế bào phối hợp)."
+        ]
+      },
+      {
+        title: "4. Mẹo làm bài trắc nghiệm cho Gia Bảo",
+        items: [
+          "Gạch chân từ khoá phủ định như 'KHÔNG', 'SAI', 'KHÁC NÀO' trước khi chọn đáp án.",
+          "Chú ý đơn vị đo: mét (m), kilôgam (kg), giây (s), độ C (°C); đổi đơn vị thống nhất trước khi so sánh hoặc ghi kết quả theo ĐCNN.",
+          "Với câu hỏi số tế bào con sau n lần phân chia từ 1 tế bào: tính nhẩm theo cấp số nhân 2 → 4 → 8 → 16 → 32."
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "khtn6_giabao_gsite_v4_state";
+    let memoryState = {
+      completedLessons: [],
+      knownFlashcards: [],
+      essayDrafts: {},
+      bestScore: null,
+      quizAnswers: {},
+      quizSubmitted: false,
+      quizMode: "all",
+      quizOrder: QUIZ_QUESTIONS.map(q => q.id)
+    };
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          memoryState = { ...memoryState, ...parsed };
+        }
+      } catch (e) {
+        // Khi chạy trong iframe Google Sites bị chặn storage, vẫn dùng memoryState an toàn
+      }
+      if (!Array.isArray(memoryState.quizOrder) || memoryState.quizOrder.length !== QUIZ_QUESTIONS.length) {
+        memoryState.quizOrder = QUIZ_QUESTIONS.map(q => q.id);
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
+      } catch (e) {
+        // Không báo lỗi nếu trình duyệt/iframe chặn localStorage
+      }
+    }
+
+    function updateHeaderProgress() {
+      const total = THEORY_DATA.length;
+      const done = memoryState.completedLessons.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressText").textContent = `${done} / ${total} chuyên đề đã thuộc (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("masteredFcPill").textContent = `Thẻ đã nhớ: ${memoryState.knownFlashcards.length} / ${FLASHCARDS.length}`;
+      document.getElementById("bestScorePill").textContent = memoryState.bestScore !== null
+        ? `Điểm thi cao nhất: ${memoryState.bestScore}/10`
+        : "Điểm thi cao nhất: Chưa có";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    let activeChapter = "all";
+    function renderTheory() {
+      const q = document.getElementById("theorySearch").value.trim().toLowerCase();
+      const container = document.getElementById("theoryContainer");
+      container.innerHTML = "";
+
+      const filtered = THEORY_DATA.filter(item => {
+        const matchChap = activeChapter === "all" || item.chapter === activeChapter;
+        const textBlob = `${item.title} ${item.tag} ${item.blocks.map(b => b.label + " " + b.items.join(" ")).join(" ")}`.toLowerCase();
+        const matchSearch = !q || textBlob.includes(q);
+        return matchChap && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="lesson-card"><p>Không tìm thấy nội dung phù hợp với từ khoá "${q}".</p></div>`;
+        return;
+      }
+
+      let lastChap = "";
+      filtered.forEach(item => {
+        if (item.chapterName !== lastChap) {
+          lastChap = item.chapterName;
+          const chDiv = document.createElement("div");
+          chDiv.className = "chapter-header";
+          chDiv.textContent = item.chapterName;
+          container.appendChild(chDiv);
+        }
+
+        const isDone = memoryState.completedLessons.includes(item.id);
+        const card = document.createElement("div");
+        card.className = "lesson-card";
+
+        const blocksHtml = item.blocks.map(b => `
+          <div class="topic-block">
+            <span class="topic-label">${b.label}</span>
+            <ul class="lesson-list">
+              ${b.items.map(li => `<li>${li}</li>`).join("")}
+            </ul>
+          </div>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="lesson-top">
+            <div>
+              <span class="lesson-title">${item.title}</span>
+              <span class="lesson-tag">${item.tag}</span>
+            </div>
+            <button class="check-btn ${isDone ? "done" : ""}" data-id="${item.id}">
+              ${isDone ? "✓ Đã thuộc" : "Đánh dấu đã thuộc"}
+            </button>
+          </div>
+          ${blocksHtml}
+        `;
+
+        card.querySelector(".check-btn").addEventListener("click", () => {
+          if (memoryState.completedLessons.includes(item.id)) {
+            memoryState.completedLessons = memoryState.completedLessons.filter(id => id !== item.id);
+          } else {
+            memoryState.completedLessons.push(item.id);
+          }
+          saveState();
+          updateHeaderProgress();
+          renderTheory();
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("theorySearch").addEventListener("input", renderTheory);
+    document.querySelectorAll('[data-chapter]').forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll('[data-chapter]').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeChapter = btn.dataset.chapter;
+        renderTheory();
+      });
+    });
+
+    let fcIndices = FLASHCARDS.map((_, i) => i);
+    let fcPos = 0;
+    let fcFlipped = false;
+    let fcOnlyReview = false;
+
+    function rebuildFcList() {
+      const allIdx = FLASHCARDS.map((_, i) => i);
+      fcIndices = fcOnlyReview
+        ? allIdx.filter(i => !memoryState.knownFlashcards.includes(i))
+        : allIdx;
+      if (fcPos >= fcIndices.length) fcPos = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const contentEl = document.getElementById("fcContent");
+      const tagEl = document.getElementById("fcSideTag");
+      const counterEl = document.getElementById("fcCounter");
+      const markBtn = document.getElementById("fcMarkKnownBtn");
+
+      if (fcIndices.length === 0) {
+        tagEl.textContent = "HOÀN THÀNH";
+        counterEl.textContent = "0 / 0";
+        contentEl.className = "fc-content";
+        contentEl.textContent = "Tuyệt vời! Gia Bảo đã nhớ hết tất cả các thẻ trong danh sách cần ôn lại.";
+        markBtn.style.display = "none";
+        return;
+      }
+
+      markBtn.style.display = "inline-block";
+      const realIdx = fcIndices[fcPos];
+      const card = FLASHCARDS[realIdx];
+      const isKnown = memoryState.knownFlashcards.includes(realIdx);
+
+      counterEl.textContent = `Thẻ ${fcPos + 1} / ${fcIndices.length}`;
+      markBtn.textContent = isKnown ? "Đã nhớ ✓" : "Gia Bảo đã nhớ ✓";
+
+      if (!fcFlipped) {
+        tagEl.textContent = `MẶT TRƯỚC • CÂU HỎI #${realIdx + 1}`;
+        contentEl.className = "fc-content";
+        contentEl.textContent = card.q;
+      } else {
+        tagEl.textContent = `MẶT SAU • GỢI Ý TRẢ LỜI #${realIdx + 1}`;
+        contentEl.className = "fc-content back-mode";
+        contentEl.innerHTML = `<ul>${card.a.map(line => `<li>${line}</li>`).join("")}</ul>`;
+      }
+    }
+
+    document.getElementById("flashcardBox").addEventListener("click", () => {
+      if (fcIndices.length === 0) return;
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcFlipBtn").addEventListener("click", () => {
+      if (fcIndices.length === 0) return;
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcNextBtn").addEventListener("click", () => {
+      if (fcIndices.length === 0) return;
+      fcPos = (fcPos + 1) % fcIndices.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcPrevBtn").addEventListener("click", () => {
+      if (fcIndices.length === 0) return;
+      fcPos = (fcPos - 1 + fcIndices.length) % fcIndices.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcMarkKnownBtn").addEventListener("click", () => {
+      if (fcIndices.length === 0) return;
+      const realIdx = fcIndices[fcPos];
+      if (!memoryState.knownFlashcards.includes(realIdx)) {
+        memoryState.knownFlashcards.push(realIdx);
+        saveState();
+        updateHeaderProgress();
+        if (fcOnlyReview) {
+          rebuildFcList();
+          return;
+        }
+        renderFlashcard();
+      }
+    });
+
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+      for (let i = fcIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcIndices[i], fcIndices[j]] = [fcIndices[j], fcIndices[i]];
+      }
+      fcPos = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcResetBtn").addEventListener("click", () => {
+      memoryState.knownFlashcards = [];
+      saveState();
+      updateHeaderProgress();
+      rebuildFcList();
+    });
+
+    document.getElementById("fcFilterAll").addEventListener("click", () => {
+      fcOnlyReview = false;
+      document.getElementById("fcFilterAll").classList.add("active");
+      document.getElementById("fcFilterReview").classList.remove("active");
+      fcPos = 0;
+      rebuildFcList();
+    });
+
+    document.getElementById("fcFilterReview").addEventListener("click", () => {
+      fcOnlyReview = true;
+      document.getElementById("fcFilterReview").classList.add("active");
+      document.getElementById("fcFilterAll").classList.remove("active");
+      fcPos = 0;
+      rebuildFcList();
+    });
+
+    function renderEssay() {
+      const container = document.getElementById("essayContainer");
+      container.innerHTML = "";
+      ESSAY_QUESTIONS.forEach((item, idx) => {
+        const draft = memoryState.essayDrafts[idx] || "";
+        const div = document.createElement("div");
+        div.className = "essay-card";
+        div.innerHTML = `
+          <div class="essay-q">${item.q}</div>
+          <textarea class="essay-textarea" placeholder="Gia Bảo gõ nháp câu trả lời tại đây...">${draft}</textarea>
+          <button class="btn btn-secondary toggle-ans-btn">Xem gợi ý đáp án</button>
+          <div class="essay-answer">
+            <strong>Gợi ý ý chính:</strong>
+            <ul>${item.ans.map(line => `<li>${line}</li>`).join("")}</ul>
+          </div>
+        `;
+
+        const ta = div.querySelector("textarea");
+        ta.addEventListener("input", () => {
+          memoryState.essayDrafts[idx] = ta.value;
+          saveState();
+        });
+
+        const ansBox = div.querySelector(".essay-answer");
+        const btn = div.querySelector(".toggle-ans-btn");
+        btn.addEventListener("click", () => {
+          const shown = ansBox.classList.toggle("show");
+          btn.textContent = shown ? "Ẩn gợi ý đáp án" : "Xem gợi ý đáp án";
+        });
+
+        container.appendChild(div);
+      });
+    }
+
+    let currentQMode = "all";
+    let timerInterval = null;
+    let secondsLeft = 25 * 60;
+
+    function getActiveQuestions() {
+      const ordered = memoryState.quizOrder.map(id => QUIZ_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      if (currentQMode === "basic") return ordered.filter(q => q.lvl === "basic");
+      if (currentQMode === "hard") return ordered.filter(q => q.lvl === "hard");
+      return ordered;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      const list = getActiveQuestions();
+
+      list.forEach((q, displayIdx) => {
+        const userAns = memoryState.quizAnswers[q.id];
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const optsHtml = q.opts.map((opt, optIdx) => {
+          let cls = "opt-label";
+          if (memoryState.quizSubmitted) {
+            if (optIdx === q.ans) cls += " correct";
+            else if (userAns === optIdx && optIdx !== q.ans) cls += " wrong";
+          }
+          const checked = userAns === optIdx ? "checked" : "";
+          return `
+            <label class="${cls}">
+              <input type="radio" name="q_${q.id}" value="${optIdx}" ${checked} ${memoryState.quizSubmitted ? "disabled" : ""} />
+              <span><strong>${["A", "B", "C", "D"][optIdx]}.</strong> ${opt}</span>
+            </label>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">Câu ${displayIdx + 1} (Mã #${q.id})</span>
+            <span class="q-level ${q.lvl === "basic" ? "lvl-basic" : "lvl-hard"}">
+              ${q.lvl === "basic" ? "Dễ & Vừa" : "Khó & Mở rộng"}
+            </span>
+          </div>
+          <div class="q-text">${q.q}</div>
+          <div class="options-grid">${optsHtml}</div>
+          <div class="q-explain ${memoryState.quizSubmitted ? "show" : ""}">
+            <strong>Giải thích:</strong> ${q.exp}
+          </div>
+        `;
+
+        card.querySelectorAll('input[type="radio"]').forEach(radio => {
+          radio.addEventListener("change", () => {
+            memoryState.quizAnswers[q.id] = Number(radio.value);
+            saveState();
+          });
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function gradeQuiz() {
+      const list = getActiveQuestions();
+      let correctCount = 0;
+      list.forEach(q => {
+        if (memoryState.quizAnswers[q.id] === q.ans) correctCount++;
+      });
+
+      const score10 = Number(((correctCount / list.length) * 10).toFixed(2));
+      if (currentQMode === "all") {
+        if (memoryState.bestScore === null || score10 > memoryState.bestScore) {
+          memoryState.bestScore = score10;
+        }
+      }
+      memoryState.quizSubmitted = true;
+      saveState();
+      updateHeaderProgress();
+      renderQuiz();
+
+      const banner = document.getElementById("quizResultBanner");
+      banner.classList.add("show");
+      document.getElementById("quizScoreText").textContent =
+        `Kết quả của Gia Bảo: ${correctCount}/${list.length} câu đúng — Điểm: ${score10}/10`;
+
+      let fb = "Cố gắng ôn thêm phần lý thuyết và làm lại các câu tô đỏ nhé!";
+      if (score10 >= 9) fb = "Xuất sắc lắm Gia Bảo! Nền tảng kiến thức KHTN Học kì I của em rất vững.";
+      else if (score10 >= 7.5) fb = "Làm rất tốt! Xem lại các câu giải thích để đạt điểm 9–10 nhé.";
+      else if (score10 >= 5) fb = "Đạt mức trung bình khá. Gia Bảo nên đọc lại các ý gạch đầu dòng rồi thử lại.";
+      document.getElementById("quizFeedbackText").textContent = fb;
+    }
+
+    document.getElementById("submitQuizBtn").addEventListener("click", gradeQuiz);
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      memoryState.quizAnswers = {};
+      memoryState.quizSubmitted = false;
+      saveState();
+      document.getElementById("quizResultBanner").classList.remove("show");
+      renderQuiz();
+    });
+
+    document.getElementById("shuffleQuizBtn").addEventListener("click", () => {
+      for (let i = memoryState.quizOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [memoryState.quizOrder[i], memoryState.quizOrder[j]] = [memoryState.quizOrder[j], memoryState.quizOrder[i]];
+      }
+      memoryState.quizAnswers = {};
+      memoryState.quizSubmitted = false;
+      saveState();
+      document.getElementById("quizResultBanner").classList.remove("show");
+      renderQuiz();
+    });
+
+    document.querySelectorAll('[data-qmode]').forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll('[data-qmode]').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentQMode = btn.dataset.qmode;
+        memoryState.quizSubmitted = false;
+        document.getElementById("quizResultBanner").classList.remove("show");
+        renderQuiz();
+      });
+    });
+
+    document.getElementById("toggleTimerBtn").addEventListener("click", () => {
+      const pill = document.getElementById("timerPill");
+      const btn = document.getElementById("toggleTimerBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        pill.textContent = "Đồng hồ: Tắt";
+        btn.textContent = "Bật đồng hồ 25 phút";
+        return;
+      }
+      secondsLeft = 25 * 60;
+      btn.textContent = "Tắt đồng hồ";
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+        const s = String(secondsLeft % 60).padStart(2, "0");
+        pill.textContent = `Còn lại: ${m}:${s}`;
+        if (secondsLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          pill.textContent = "Hết giờ!";
+          gradeQuiz();
+        }
+      }, 1000);
+    });
+
+    function renderTips() {
+      const container = document.getElementById("tipsContainer");
+      container.innerHTML = EXAM_TIPS.map(t => `
+        <div class="tip-card">
+          <h3>${t.title}</h3>
+          <ul>${t.items.map(i => `<li>${i}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+    }
+
+    loadState();
+    updateHeaderProgress();
+    renderTheory();
+    renderFlashcard();
+    renderEssay();
+    renderQuiz();
+    renderTips();
+  </script>
+</body>
+</html>
